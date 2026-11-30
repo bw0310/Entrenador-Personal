@@ -24,42 +24,53 @@ public class Rutina {
 
     public String[] getEjercicios() {
         // Devuelve los ejercicios de la rutina (array de longitud igual al número de ejercicios actuales)
-        return ejercicios; // @todo MODIFICAR PARA DEVOLVER LOS EJERCICIOS DE LA RUTINA
+        String[] copia = new String[numEjercicios];
+        for (int i = 0; i < numEjercicios; i++) {
+            copia[i] = ejercicios[i];
+        }
+        return copia;
     }
 
     public String[] getEstiramientos() {
         // Devuelve los estiramientos de la rutina (array de longitud igual al número de estiramientos actuales)
-        return estiramientos; // @todo MODIFICAR PARA DEVOLVER LOS ESTIRAMIENTOS DE LA RUTINA
+        String[] copia = new String[numEstiramientos];
+        for (int i = 0; i < numEstiramientos; i++) {
+            copia[i] = estiramientos[i];
+        }
+        return copia;
     }
 
     public boolean agregarEjercicio(String ejercicio) {
-        if (!ejerciciosCompletos()){
-           ejercicios[numEjercicios]=ejercicio;
-            numEjercicios += 1;
-            return true;
+        boolean agregado = false;
+        if (ejerciciosCompletos()) {
+            System.out.println("No se pueden añadir más ejercicios.");
+        } else {
+            ejercicios[numEjercicios] = ejercicio;
+            numEjercicios++;
+            agregado = true;
         }
-        // Añade un ejercicio a la rutina (si está completa, muestra un mensaje de error)
-      else return false; // @todo MODIFICAR PARA DEVOLVER SI SE HA AÑADIDO EL EJERCICIO
+        return agregado;
     }
 
     public boolean agregarEstiramiento(String estiramiento) {
-        if (!ejerciciosCompletos()){
-            estiramientos[numEstiramientos]=estiramiento;
-            numEstiramientos+= 1;
-            return true;
+        boolean agregado = false;
+        if (estiramientosCompletos()) {
+            System.out.println("No se pueden añadir más estiramientos.");
+        } else {
+            estiramientos[numEstiramientos] = estiramiento;
+            numEstiramientos++;
+            agregado = true;
         }
-        // Añade un estiramiento a la rutina (si está completa, muestra un mensaje de error)
-       else return false; // @todo MODIFICAR PARA DEVOLVER SI SE HA AÑADIDO EL ESTIRAMIENTO
+        return agregado;
     }
 
     public boolean ejerciciosCompletos() {
-        // @todo MODIFICAR PARA DEVOLVER SI ESTÁN COMPLETOS LOS EJERCICIOS
-        return numEjercicios<maxEjercicios;// Comprueba si la rutina tiene el máximo de ejercicios
+        return numEjercicios >= maxEjercicios;
     }
 
     public boolean estiramientosCompletos() {
         // Comprueba si la rutina tiene el máximo de estiramientos
-        return numEstiramientos<maxEstiramientos; // @todo MODIFICAR PARA DEVOLVER SI ESTÁN COMPLETOS LOS ESTIRAMIENTOS
+        return numEstiramientos >= maxEstiramientos;
     }
 
     public int numEjercicios() {
@@ -85,13 +96,27 @@ public class Rutina {
             sb.append(i + 1).append(". ").append(estiramientos[i]).append("\n");
         }
         // Devuelve una representación en forma de cadena de la rutina, para mostrar por pantalla
-        return null; // @todo MODIFICAR PARA DEVOLVER LA CADENA CORRECTA
+        return sb.toString();
     }
 
     public String toRawString() {
-        // Devuelve una representación en forma de cadena de la rutina sin formato, para guardar en archivo
-        return null; // @todo MODIFICAR PARA DEVOLVER LA CADENA CORRECTA
+        StringBuilder sb = new StringBuilder();
+        sb.append(nombre).append("\n");
+
+        for (int i = 0; i < numEjercicios; i++) {
+            sb.append(ejercicios[i]).append("\n");
+        }
+
+        sb.append("ESTIRAMIENTOS\n");
+
+        for (int i = 0; i < numEstiramientos; i++) {
+            sb.append(estiramientos[i]).append("\n");
+        }
+
+        sb.append("=====\n");
+        return sb.toString();
     }
+
 
     public int getMaxEjercicios() {
         // Devuelve el máximo de ejercicios permitidos en la rutina
