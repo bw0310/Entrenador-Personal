@@ -1,7 +1,11 @@
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 
 public class CatalogoDeRutinas {
-private int maxRutinasEnCatalogo;
+private final int maxRutinasEnCatalogo;
 private int numRutinasEnCatalogo=0;
 private Rutina[] rutinasEnCatalogo;
 
@@ -52,11 +56,40 @@ private Rutina[] rutinasEnCatalogo;
     }
 
     public void guardarRutinasEnArchivo(String nombreArchivo) throws IOException {
-        // Guarda las rutinas en un archivo de texto
+        try (FileWriter fw = new FileWriter(nombreArchivo, StandardCharsets.UTF_8)) {
+            for (int i = 0; i < numRutinasEnCatalogo; i++) {
+                fw.write(rutinasEnCatalogo[i].toRawString());
+            }
+        }
     }
 
     public void cargarRutinasDeArchivo(String nombreArchivo, int maxEjercicios, int maxEstiramientos) throws IOException {
-        // Carga las rutinas desde un archivo de texto y las añade al catálogo
+        try (BufferedReader br = new BufferedReader(
+                new FileReader(nombreArchivo, StandardCharsets.UTF_8))) {
+            Rutina actual = null;
+            boolean leyendoEstiramientos = false;
+            String linea;
+
+            while (!catalogoCompleto() && (linea = br.readLine()) != null) {
+                if (linea.isBlank()) {
+                    continue;
+                }
+
+                if (actual == null) {
+                    actual = new Rutina(linea, maxEjercicios, maxEstiramientos);
+                } else if (linea.equals("ESTIRAMIENTOS")) {
+                    leyendoEstiramientos = true;
+                } else if (linea.equals("=====")) {
+                    agregarRutina(actual);
+                    actual = null;
+                    leyendoEstiramientos = false;
+                } else if (leyendoEstiramientos) {
+                    actual.agregarEstiramiento(linea);
+                } else {
+                    actual.agregarEjercicio(linea);
+                }
+            }
+        }
     }
 
     public boolean catalogoCompleto() {
